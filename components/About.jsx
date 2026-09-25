@@ -3,11 +3,7 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 
-const PROFILE_IMAGE = {
-  src: "/Imagens/Perfil.png",
-  width: 313,
-  height: 313,
-};
+import PROFILE_IMAGE from "../lib/profileImage";
 
 const leftIn = {
   hidden: { opacity: 0, x: -40 },
@@ -37,10 +33,13 @@ export default function About() {
       >
         <Image
           src={PROFILE_IMAGE.src}
-          alt="Sobre mim"
+          alt="Roland Bittencourt"
           width={PROFILE_IMAGE.width}
           height={PROFILE_IMAGE.height}
-          sizes="(max-width: 576px) 90vw, (max-width: 991px) 80vw, 360px"
+          sizes="(max-width: 576px) 90vw, (max-width: 991px) 80vw, 352px"
+          placeholder="blur"
+          blurDataURL={PROFILE_IMAGE.blurDataURL}
+          quality={90}
         />
       </motion.div>
       <motion.div

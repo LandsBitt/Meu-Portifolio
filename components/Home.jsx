@@ -4,11 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 
-const PROFILE_IMAGE = {
-  src: "/Imagens/Perfil.png",
-  width: 313,
-  height: 313,
-};
+import PROFILE_IMAGE from "../lib/profileImage";
 
 const rotatingRoles = [
   "Desenvolvedor",
@@ -151,10 +147,13 @@ export default function Home() {
       >
         <Image
           src={PROFILE_IMAGE.src}
-          alt="Foto de perfil"
+          alt="Roland Bittencourt"
           width={PROFILE_IMAGE.width}
           height={PROFILE_IMAGE.height}
-          sizes="(max-width: 576px) 90vw, (max-width: 991px) 80vw, 380px"
+          sizes="(max-width: 576px) 90vw, (max-width: 991px) 80vw, 384px"
+          placeholder="blur"
+          blurDataURL={PROFILE_IMAGE.blurDataURL}
+          quality={90}
           priority
         />
       </motion.div>
