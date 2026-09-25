@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 
-import PROFILE_IMAGE from "../lib/profileImage";
+import { cardImage } from "../lib/profileImage";
 
 const leftIn = {
   hidden: { opacity: 0, x: -40 },
@@ -32,13 +32,13 @@ export default function About() {
         transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
       >
         <Image
-          src={PROFILE_IMAGE.src}
+          src={cardImage.src}
           alt="Roland Bittencourt"
-          width={PROFILE_IMAGE.width}
-          height={PROFILE_IMAGE.height}
+          width={cardImage.width}
+          height={cardImage.height}
           sizes="(max-width: 576px) 90vw, (max-width: 991px) 80vw, 352px"
           placeholder="blur"
-          blurDataURL={PROFILE_IMAGE.blurDataURL}
+          blurDataURL={cardImage.blurDataURL}
           quality={90}
         />
       </motion.div>

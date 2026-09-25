@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 
-import PROFILE_IMAGE from "../lib/profileImage";
+import { cardImage } from "../lib/profileImage";
 
 const rotatingRoles = [
   "Desenvolvedor",
@@ -146,13 +146,13 @@ export default function Home() {
         transition={{ duration: 1, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
       >
         <Image
-          src={PROFILE_IMAGE.src}
+          src={cardImage.src}
           alt="Roland Bittencourt"
-          width={PROFILE_IMAGE.width}
-          height={PROFILE_IMAGE.height}
+          width={cardImage.width}
+          height={cardImage.height}
           sizes="(max-width: 576px) 90vw, (max-width: 991px) 80vw, 384px"
           placeholder="blur"
-          blurDataURL={PROFILE_IMAGE.blurDataURL}
+          blurDataURL={cardImage.blurDataURL}
           quality={90}
           priority
         />

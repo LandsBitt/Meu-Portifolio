@@ -167,93 +167,43 @@ span{
     align-items: center;
 }
 
-/* === Moldura da foto de perfil ===
-   Anel de gradiente (padding + background), halo ambiente no ::before e
-   brilho interno no ::after. Sem transform no hover para nao conflitar
-   com o transform inline do framer-motion. */
+/* === Moldura do retrato ===
+   Card com anel de gradiente DIRECIONAL: acende so um canto e apaga ao longo
+   do perimetro, em vez do contorno fechado que lia como selection box.
+   Home acende no topo-direita, About no topo-esquerda (espelhado).
+   Sem transform no hover: o framer-motion escreve transform inline nesses divs. */
+
 .home-img, .about-img{
     position: relative;
-    /* isolation: cria o contexto de empilhamento para o halo (::before, z-index -1)
-       nao sumir atras do background da secao .about */
     isolation: isolate;
     display: flex;
     aspect-ratio: 4 / 5;
-    padding: 2px;
+    padding: 1px;
     border-radius: 1.5rem;
-    background:
-        linear-gradient(150deg,
-            rgba(0, 238, 255, 0.9) 0%,
-            rgba(0, 238, 255, 0.14) 30%,
-            rgba(255, 255, 255, 0.07) 52%,
-            rgba(0, 238, 255, 0.28) 76%,
-            rgba(0, 238, 255, 0.85) 100%);
     box-shadow:
-        0 1.75rem 3.5rem -1.25rem rgba(0, 0, 0, 0.7),
-        0 0 2.5rem -1rem rgba(0, 238, 255, 0.45);
+        0 1.5rem 3rem -1rem rgba(0, 0, 0, 0.6),
+        0 0 2rem -0.75rem rgba(0, 238, 255, 0.28);
     transition: box-shadow 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .home-img{
     width: min(32vw, 24rem);
     max-width: 24rem;
+    background: linear-gradient(215deg,
+        rgba(0, 238, 255, 0.95) 0%,
+        rgba(0, 238, 255, 0.28) 22%,
+        rgba(255, 255, 255, 0.07) 48%,
+        rgba(255, 255, 255, 0.025) 100%);
 }
 
 .about-img{
     width: min(30vw, 22rem);
     max-width: 22rem;
-    background-image:
-        linear-gradient(210deg,
-            rgba(0, 238, 255, 0.9) 0%,
-            rgba(0, 238, 255, 0.14) 30%,
-            rgba(255, 255, 255, 0.07) 52%,
-            rgba(0, 238, 255, 0.28) 76%,
-            rgba(0, 238, 255, 0.85) 100%);
-}
-
-/* Halo difuso atras da foto */
-.home-img::before, .about-img::before{
-    content: "";
-    position: absolute;
-    inset: -14%;
-    z-index: -1;
-    border-radius: inherit;
-    background: radial-gradient(60% 55% at 70% 78%,
-        rgba(0, 238, 255, 0.4), transparent 70%);
-    filter: blur(2.5rem);
-    opacity: 0.65;
-    pointer-events: none;
-    transition: opacity 0.6s ease;
-}
-
-.about-img::before{
-    background: radial-gradient(60% 55% at 30% 78%,
-        rgba(0, 238, 255, 0.4), transparent 70%);
-}
-
-/* Brilho de vidro sobre a foto */
-.home-img::after, .about-img::after{
-    content: "";
-    position: absolute;
-    inset: 2px;
-    border-radius: calc(1.5rem - 2px);
-    background: linear-gradient(155deg,
-        rgba(255, 255, 255, 0.14) 0%,
-        rgba(255, 255, 255, 0.02) 26%,
-        transparent 55%);
-    box-shadow:
-        inset 0 0 0 1px rgba(255, 255, 255, 0.07),
-        inset 0 -6rem 5rem -5rem rgba(0, 238, 255, 0.22);
-    pointer-events: none;
-}
-
-.home-img:hover, .about-img:hover{
-    box-shadow:
-        0 2rem 4rem -1.25rem rgba(0, 0, 0, 0.75),
-        0 0 3.5rem -0.75rem rgba(0, 238, 255, 0.7);
-}
-
-.home-img:hover::before, .about-img:hover::before{
-    opacity: 1;
+    background: linear-gradient(145deg,
+        rgba(0, 238, 255, 0.95) 0%,
+        rgba(0, 238, 255, 0.28) 22%,
+        rgba(255, 255, 255, 0.07) 48%,
+        rgba(255, 255, 255, 0.025) 100%);
 }
 
 .home-img img, .about-img img{
@@ -261,13 +211,38 @@ span{
     height: 100%;
     display: block;
     object-fit: cover;
-    object-position: center;
-    border-radius: calc(1.5rem - 2px);
+    border-radius: calc(1.5rem - 1px);
+}
+
+/* brilho de vidro sobre a foto */
+.home-img::after, .about-img::after{
+    content: "";
+    position: absolute;
+    inset: 1px;
+    border-radius: calc(1.5rem - 1px);
+    background: linear-gradient(215deg,
+        rgba(255, 255, 255, 0.13) 0%,
+        rgba(255, 255, 255, 0.02) 26%,
+        transparent 50%);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+    pointer-events: none;
+}
+
+.about-img::after{
+    background: linear-gradient(145deg,
+        rgba(255, 255, 255, 0.13) 0%,
+        rgba(255, 255, 255, 0.02) 26%,
+        transparent 50%);
+}
+
+.home-img:hover, .about-img:hover{
+    box-shadow:
+        0 1.75rem 3.5rem -1rem rgba(0, 0, 0, 0.7),
+        0 0 2.75rem -0.5rem rgba(0, 238, 255, 0.5);
 }
 
 @media (prefers-reduced-motion: reduce){
-    .home-img, .about-img,
-    .home-img::before, .about-img::before{
+    .home-img, .about-img{
         transition: none;
     }
 }
