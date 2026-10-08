@@ -58,12 +58,16 @@ export default function Footer() {
         <motion.div className="footer-contact" variants={fadeUp}>
           <h3>Contato Rápido</h3>
           <p>
-            <i className="fas fa-phone-alt" aria-hidden="true"></i> (12)
-            99786-4956
+            <i className="bx bx-phone" aria-hidden="true"></i>
+            <a href="tel:+5512997864956" data-cur="ir">
+              (12) 99786-4956
+            </a>
           </p>
           <p>
-            <i className="fas fa-map-marker-alt" aria-hidden="true"></i>
-            lands.bitt@gmail.com
+            <i className="bx bx-envelope" aria-hidden="true"></i>
+            <a href="mailto:lands.bitt@gmail.com" data-cur="ir">
+              lands.bitt@gmail.com
+            </a>
           </p>
         </motion.div>
         <motion.div className="footer-social" variants={fadeUp}>
@@ -96,7 +100,7 @@ export default function Footer() {
               <i className="bx bxl-instagram" aria-hidden="true"></i>
             </a>
             <a
-              href="https://wa.me/551299864956"
+              href="https://wa.me/5512997864956"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="WhatsApp"

@@ -1,52 +1,58 @@
 export const metadata = {
-  title: "Politica de Privacidade e Termos",
+  title: "Política de Privacidade e Termos",
   description:
-    "Informacoes sobre privacidade, termos de uso e contato do portfolio.",
+    "Informações sobre privacidade, termos de uso e contato do portfólio.",
 };
 
 export default function PrivacyPage() {
   return (
     <section className="legal">
-      <h1>Politica de Privacidade</h1>
+      <h1>Política de Privacidade</h1>
       <p>
-        Este portfolio coleta apenas os dados que voce envia no formulario de
-        contato: nome, email, telefone (opcional), assunto e mensagem. Esses
-        dados sao usados exclusivamente para responder seu contato.
+        Este portfólio coleta apenas os dados que você envia no formulário de
+        contato: nome, e-mail, telefone (opcional), assunto e mensagem. Esses
+        dados são usados exclusivamente para responder seu contato.
       </p>
       <p>
-        Os envios sao processados no servidor e encaminhados para um canal
-        privado no Discord por meio de webhook. Nao armazenamos essas
-        informacoes em banco de dados proprio.
+        Os envios são processados no servidor e encaminhados para um canal
+        privado no Discord por meio de webhook. Não armazenamos essas
+        informações em banco de dados próprio.
       </p>
       <p>
-        Usamos o reCAPTCHA v2 (Google) para proteger o formulario contra spam.
-        O reCAPTCHA pode coletar informacoes tecnicas como IP e navegador. Saiba
-        mais em{" "}
+        Usamos o reCAPTCHA v2 (Google) para proteger o formulário contra spam.
+        O reCAPTCHA pode coletar informações técnicas como IP e navegador. Saiba
+        mais na{" "}
         <a
           href="https://policies.google.com/privacy"
           target="_blank"
           rel="noopener noreferrer"
         >
-          https://policies.google.com/privacy
+          Política de Privacidade do Google
         </a>
         .
       </p>
 
       <h2>Termos de Uso</h2>
       <p>
-        Este site e apresentado para fins informativos e de contato
-        profissional. Voce concorda em usar o formulario de forma legitima,
-        sem enviar spam, conteudo ilegal ou ofensivo.
+        Este site é apresentado para fins informativos e de contato
+        profissional. Você concorda em usar o formulário de forma legítima, sem
+        enviar spam, conteúdo ilegal ou ofensivo.
       </p>
 
       <h2>Contato</h2>
       <p>
-        Se voce tiver duvidas sobre privacidade ou quiser solicitar a exclusao
+        Se você tiver dúvidas sobre privacidade ou quiser solicitar a exclusão
         de uma mensagem enviada, entre em contato:
       </p>
       <ul>
-        <li>Email: lands.bitt@gmail.com</li>
-        <li>Telefone/WhatsApp: +55 12 99786-4956</li>
+        <li>
+          E-mail:{" "}
+          <a href="mailto:lands.bitt@gmail.com">lands.bitt@gmail.com</a>
+        </li>
+        <li>
+          Telefone/WhatsApp:{" "}
+          <a href="tel:+5512997864956">+55 12 99786-4956</a>
+        </li>
       </ul>
     </section>
   );

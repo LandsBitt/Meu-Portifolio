@@ -7,7 +7,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { cardImage } from "../lib/profileImage";
 
 const rotatingRoles = [
-  "Desenvolvedor",
   "Técnico de Software",
   "Back-End Java",
   "Front-End Web",
@@ -44,8 +43,14 @@ export default function Home() {
   return (
     <section className="home" id="home" aria-labelledby="home-title">
       <div className="home-content">
-        <motion.h3 custom={0} initial="hidden" animate="visible" variants={cascade}>
-          Olá, sou
+        <motion.h3
+          className="section-eyebrow"
+          custom={0}
+          initial="hidden"
+          animate="visible"
+          variants={cascade}
+        >
+          Desenvolvedor de Software
         </motion.h3>
         <motion.h1
           id="home-title"
@@ -56,9 +61,15 @@ export default function Home() {
         >
           Roland Bittencourt
         </motion.h1>
-        <motion.h3 custom={2} initial="hidden" animate="visible" variants={cascade}>
+        <motion.h3
+          className="home-subtitle"
+          custom={2}
+          initial="hidden"
+          animate="visible"
+          variants={cascade}
+        >
           Tecnólogo em <span>Análise e Desenvolvimento de Sistemas</span> e
-          Bacharelando em <span>Sistemas de Informação</span>
+          bacharelando em <span>Sistemas de Informação</span>
         </motion.h3>
 
         <motion.p

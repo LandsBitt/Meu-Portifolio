@@ -272,7 +272,7 @@ span{
 
 .home-content p, .about-content p{
     margin-top: 1.2rem;
-    text-align: justify;
+    text-align: left;
 }
 
 .services h2, .contact h2{
@@ -319,14 +319,9 @@ span{
 }
 
 .services-box p {
-    margin: 0.5rem;
-    letter-spacing: 0.1rem;
-    display: -webkit-box; /* Mantém para navegadores antigos */
-    -webkit-box-orient: vertical; /* Mantém para navegadores antigos */
-    -webkit-line-clamp: 3; /* Mantém para navegadores antigos */
-    line-clamp: 3; /* Padrão moderno */
-    overflow: hidden;
-    text-overflow: ellipsis;
+    margin: 0.5rem auto 0;
+    max-width: 34ch;
+    letter-spacing: 0.01em;
 }
 
 .portfolio {
@@ -548,9 +543,9 @@ form .input-box input, form textarea{
 }
 
 .legal {
-    max-width: 960px;
+    max-width: 70ch;
     margin: 0 auto;
-    line-height: 1.7;
+    line-height: 1.75;
 }
 
 .legal h1,
@@ -2328,7 +2323,182 @@ select:focus-visible {
     }
 }
 
-/* Parágrafo curto justificado abre buracos entre as palavras. */
+
+/* =====================================================================
+   TIPOGRAFIA — medida de linha, ritmo vertical e quebras controladas.
+   Um único lugar define como o texto se comporta em qualquer largura:
+   nada de parágrafo correndo de borda a borda no monitor grande.
+   ===================================================================== */
+
+:root {
+    /* Medida confortável de leitura: 60–75 caracteres por linha. */
+    --measure: 64ch;
+    --measure-narrow: 46ch;
+    /* Teto de conteúdo: o fundo continua full-bleed, o texto não. */
+    --content-max: 1320px;
+}
+
+body {
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Títulos: quebra equilibrada, sem palavra órfã na última linha. */
+h1, h2, h3, h4, h5, h6 {
+    line-height: 1.2;
+    text-wrap: balance;
+}
+
+/* Corpo: evita viúvas e não deixa palavra/URL longa estourar o container. */
+p, li, dd, figcaption, blockquote {
+    text-wrap: pretty;
+}
+
+p, li, h1, h2, h3, h4, h5, h6 {
+    overflow-wrap: break-word;
+}
+
+/* ---- Teto de conteúdo nas telas largas ----------------------------- */
+@media (min-width: 1200px) {
+    .home,
+    .about,
+    .services,
+    .contact,
+    .journey,
+    .skills {
+        padding-inline: max(2.5rem, calc((100% - var(--content-max)) / 2));
+    }
+}
+
+/* ---- Hero e Sobre: hierarquia e medida ----------------------------- */
+.home-content,
+.about-content {
+    max-width: 40rem;
+}
+
+.home-content h1,
+.about-content h1 {
+    font-size: clamp(2rem, 1.3rem + 2.6vw, 3.2rem);
+    line-height: 1.15;
+}
+
+/* "Olá, sou" e "Sobre mim" são rótulos, não subtítulos: alinha com os
+   eyebrows já usados em Trajetória, Habilidades e nos modais. */
+.home-content .section-eyebrow,
+.about-content .section-eyebrow {
+    margin: 0 0 0.6rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--main-color);
+}
+
+.home-content .home-subtitle {
+    margin-top: 0.9rem;
+    max-width: var(--measure-narrow);
+    text-wrap: balance;
+    font-size: clamp(1.05rem, 0.9rem + 0.6vw, 1.35rem);
+    font-weight: 500;
+    line-height: 1.5;
+    color: #c3c8d1;
+}
+
+.home-content p,
 .about-content p {
+    max-width: var(--measure);
+}
+
+.about-content p + p {
+    margin-top: 0.9rem;
+}
+
+/* O <div> dos icones e do botao herdava text-align:center de uma regra
+   mobile, ficando centralizado enquanto todo o resto do hero e a esquerda. */
+.home-content div {
     text-align: left;
+}
+
+/* A mascara do cargo rotativo cortava acentos ("Tecnico" em vez de
+   "Tecnico" com agudo) porque line-height 1.2 nao cabe a caixa alta
+   acentuada. Alem disso, inline-block + overflow:hidden sintetiza a
+   baseline na borda inferior, jogando a palavra abaixo do rotulo. */
+.home-role {
+    max-width: none;
+    align-items: center;
+    line-height: 1.5;
+}
+
+.home-role__word-wrap,
+.home-role__word {
+    line-height: 1.5;
+}
+
+/* ---- Títulos de seção na mesma escala ------------------------------ */
+.services h2,
+.contact h2,
+.journey h2,
+.skills h2,
+.portfolio h2 {
+    font-size: clamp(2rem, 1.5rem + 1.8vw, 2.9rem);
+    text-align: center;
+}
+
+/* ---- Formulário: input/textarea não herdam o center do <form> ------ */
+form .input-box input,
+form textarea {
+    text-align: left;
+}
+
+form textarea {
+    line-height: 1.6;
+    resize: vertical;
+}
+
+/* ---- Cards de serviço ---------------------------------------------- */
+.services-box h3 {
+    line-height: 1.25;
+}
+
+/* ---- Trajetória: colunas estreitas com títulos longos -------------- */
+.journey-timeline h4 {
+    line-height: 1.35;
+}
+
+.journey-timeline--grid h4 {
+    hyphens: auto;
+}
+
+/* ---- Rodapé: ícone alinhado à primeira linha, e-mail que quebra ---- */
+.footer-contact p {
+    align-items: flex-start;
+    gap: 0.6rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.footer-contact i {
+    flex: 0 0 auto;
+    margin-right: 0;
+    margin-top: 0.25rem;
+}
+
+.footer-contact a {
+    color: inherit;
+    transition: color 0.3s ease;
+}
+
+.footer-contact a:hover,
+.footer-contact a:focus-visible {
+    color: var(--main-color);
+}
+
+/* ---- Página legal e modais ----------------------------------------- */
+.legal a {
+    overflow-wrap: anywhere;
+}
+
+.modal__title {
+    text-wrap: balance;
 }

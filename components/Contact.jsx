@@ -56,7 +56,7 @@ export default function Contact() {
 
   const handleRecaptchaErrored = () => {
     setRecaptchaToken("");
-    setRecaptchaError("Nao foi possivel carregar o reCAPTCHA.");
+    setRecaptchaError("Não foi possível carregar o reCAPTCHA.");
   };
 
   const validateForm = () => {
@@ -98,7 +98,7 @@ export default function Contact() {
     if (!recaptchaSiteKey) {
       setStatus({
         type: "error",
-        message: "reCAPTCHA nao configurado. Tente novamente mais tarde.",
+        message: "reCAPTCHA não configurado. Tente novamente mais tarde.",
       });
       return;
     }
@@ -132,7 +132,7 @@ export default function Contact() {
         if (response.status === 403) {
           const recaptchaMessage =
             result.message ||
-            "Falha na verificacao do reCAPTCHA. Tente novamente.";
+            "Falha na verificação do reCAPTCHA. Tente novamente.";
           setRecaptchaError(recaptchaMessage);
           setRecaptchaToken("");
           if (recaptchaRef.current) {
@@ -294,7 +294,7 @@ export default function Contact() {
             </>
           ) : (
             <p className="error-message" role="alert">
-              reCAPTCHA nao configurado.
+              reCAPTCHA não configurado.
             </p>
           )}
         </div>
