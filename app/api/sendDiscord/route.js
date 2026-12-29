@@ -92,13 +92,15 @@ export async function POST(request) {
     embeds: [
       {
         title: "Novo Contato Recebido!",
+        // A mensagem vai na descrição (limite de 4096 caracteres no Discord);
+        // em um field, com limite de 1024, o webhook recusaria textos maiores.
+        description: message,
         color: 0x00bfff,
         fields: [
           { name: "Nome", value: name, inline: false },
           { name: "Email", value: email, inline: true },
           { name: "Telefone", value: phone || "Não informado", inline: true },
           { name: "Assunto", value: subject || "Não informado", inline: false },
-          { name: "Mensagem", value: message, inline: false },
         ],
         footer: { text: "Enviado pelo formulário do site" },
         timestamp: new Date().toISOString(),
